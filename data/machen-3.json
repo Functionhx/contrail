@@ -1,22 +1,22 @@
 {
   "host": "machen-3",
   "schemaVersion": 2,
-  "updatedAt": "2026-12-04T21:00:09Z",
+  "updatedAt": "2026-12-11T21:00:09Z",
   "timezone": "UTC+8",
   "totals": {
     "cost": 7466.592,
-    "input": 275996573,
-    "output": 44560930,
-    "reasoning": 11564918,
-    "cacheRead": 13896326364,
+    "input": 276337188,
+    "output": 44611497,
+    "reasoning": 11578576,
+    "cacheRead": 13921781084,
     "cacheWrite": 57211628,
-    "tokens": 389334049,
-    "tokensInclCache": 14285660413,
-    "conversations": 653,
-    "turns": 33951,
-    "days": 138,
+    "tokens": 389738889,
+    "tokensInclCache": 14311519973,
+    "conversations": 654,
+    "turns": 33959,
+    "days": 142,
     "firstDate": "2026-02-28",
-    "lastDate": "2026-12-02"
+    "lastDate": "2026-12-12"
   },
   "unpricedModels": [
     "claude-sonnet-5-5",
@@ -5240,6 +5240,114 @@
           "cacheWrite": 0,
           "tokens": 64422,
           "tokensInclCache": 1285542
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "cost": 0,
+      "input": 60975,
+      "output": 3150,
+      "reasoning": 231,
+      "cacheRead": 911360,
+      "cacheWrite": 0,
+      "tokens": 64356,
+      "tokensInclCache": 975716,
+      "conversations": 1,
+      "turns": 8,
+      "rows": [
+        {
+          "source": "codex",
+          "model": "gpt-6.2-sol-priority",
+          "cost": 0,
+          "input": 60975,
+          "output": 3150,
+          "reasoning": 231,
+          "cacheRead": 911360,
+          "cacheWrite": 0,
+          "tokens": 64356,
+          "tokensInclCache": 975716
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "cost": 0,
+      "input": 756,
+      "output": 56,
+      "reasoning": 0,
+      "cacheRead": 69248,
+      "cacheWrite": 0,
+      "tokens": 812,
+      "tokensInclCache": 70060,
+      "conversations": 0,
+      "turns": 0,
+      "rows": [
+        {
+          "source": "codex",
+          "model": "gpt-6.2-sol-priority",
+          "cost": 0,
+          "input": 756,
+          "output": 56,
+          "reasoning": 0,
+          "cacheRead": 69248,
+          "cacheWrite": 0,
+          "tokens": 812,
+          "tokensInclCache": 70060
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "cost": 0,
+      "input": 219983,
+      "output": 19898,
+      "reasoning": 7091,
+      "cacheRead": 11989120,
+      "cacheWrite": 0,
+      "tokens": 246972,
+      "tokensInclCache": 12236092,
+      "conversations": 0,
+      "turns": 0,
+      "rows": [
+        {
+          "source": "codex",
+          "model": "gpt-6.2-sol-priority",
+          "cost": 0,
+          "input": 219983,
+          "output": 19898,
+          "reasoning": 7091,
+          "cacheRead": 11989120,
+          "cacheWrite": 0,
+          "tokens": 246972,
+          "tokensInclCache": 12236092
+        }
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "cost": 0,
+      "input": 58901,
+      "output": 27463,
+      "reasoning": 6336,
+      "cacheRead": 12484992,
+      "cacheWrite": 0,
+      "tokens": 92700,
+      "tokensInclCache": 12577692,
+      "conversations": 0,
+      "turns": 0,
+      "rows": [
+        {
+          "source": "codex",
+          "model": "gpt-6.2-sol-priority",
+          "cost": 0,
+          "input": 58901,
+          "output": 27463,
+          "reasoning": 6336,
+          "cacheRead": 12484992,
+          "cacheWrite": 0,
+          "tokens": 92700,
+          "tokensInclCache": 12577692
         }
       ]
     }
