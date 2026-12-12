@@ -1,19 +1,19 @@
 {
   "host": "machen-3",
   "schemaVersion": 2,
-  "updatedAt": "2026-12-11T21:00:09Z",
+  "updatedAt": "2026-12-12T21:06:39Z",
   "timezone": "UTC+8",
   "totals": {
     "cost": 7466.592,
-    "input": 276337188,
-    "output": 44611497,
-    "reasoning": 11578576,
-    "cacheRead": 13921781084,
+    "input": 276736829,
+    "output": 44619528,
+    "reasoning": 11580920,
+    "cacheRead": 13928795996,
     "cacheWrite": 57211628,
-    "tokens": 389738889,
-    "tokensInclCache": 14311519973,
-    "conversations": 654,
-    "turns": 33959,
+    "tokens": 390148905,
+    "tokensInclCache": 14318944901,
+    "conversations": 655,
+    "turns": 33965,
     "days": 142,
     "firstDate": "2026-02-28",
     "lastDate": "2026-12-12"
@@ -5254,7 +5254,7 @@
       "tokens": 64356,
       "tokensInclCache": 975716,
       "conversations": 1,
-      "turns": 8,
+      "turns": 10,
       "rows": [
         {
           "source": "codex",
@@ -5327,27 +5327,27 @@
     {
       "date": "2026-12-12",
       "cost": 0,
-      "input": 58901,
-      "output": 27463,
-      "reasoning": 6336,
-      "cacheRead": 12484992,
+      "input": 458542,
+      "output": 35494,
+      "reasoning": 8680,
+      "cacheRead": 19499904,
       "cacheWrite": 0,
-      "tokens": 92700,
-      "tokensInclCache": 12577692,
-      "conversations": 0,
-      "turns": 0,
+      "tokens": 502716,
+      "tokensInclCache": 20002620,
+      "conversations": 1,
+      "turns": 4,
       "rows": [
         {
           "source": "codex",
           "model": "gpt-6.2-sol-priority",
           "cost": 0,
-          "input": 58901,
-          "output": 27463,
-          "reasoning": 6336,
-          "cacheRead": 12484992,
+          "input": 458542,
+          "output": 35494,
+          "reasoning": 8680,
+          "cacheRead": 19499904,
           "cacheWrite": 0,
-          "tokens": 92700,
-          "tokensInclCache": 12577692
+          "tokens": 502716,
+          "tokensInclCache": 20002620
         }
       ]
     }
