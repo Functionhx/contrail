@@ -1,22 +1,22 @@
 {
   "host": "chen",
   "schemaVersion": 2,
-  "updatedAt": "2026-11-06T21:00:38Z",
+  "updatedAt": "2026-12-21T21:00:16Z",
   "timezone": "UTC+8",
   "totals": {
     "cost": 21304.0188,
-    "input": 871987498,
-    "output": 76732400,
-    "reasoning": 50119291,
-    "cacheRead": 33073879888,
+    "input": 872161115,
+    "output": 76749483,
+    "reasoning": 50121316,
+    "cacheRead": 33079050065,
     "cacheWrite": 25971889,
-    "tokens": 1024811078,
-    "tokensInclCache": 34098690966,
-    "conversations": 2608,
-    "turns": 21135,
-    "days": 110,
+    "tokens": 1025003803,
+    "tokensInclCache": 34104053868,
+    "conversations": 2609,
+    "turns": 21144,
+    "days": 111,
     "firstDate": "2026-03-03",
-    "lastDate": "2026-11-03"
+    "lastDate": "2026-12-21"
   },
   "unpricedModels": [
     "GLM-5.3",
@@ -27,7 +27,8 @@
     "gpt-5.4-mini",
     "gpt-5.6-luna",
     "gpt-6.1-sol",
-    "gpt-6.1-sol-priority"
+    "gpt-6.1-sol-priority",
+    "gpt-6.3-astra"
   ],
   "days": [
     {
@@ -3678,6 +3679,45 @@
           "cacheWrite": 0,
           "tokens": 113674,
           "tokensInclCache": 1783818
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "cost": 0,
+      "input": 173617,
+      "output": 17083,
+      "reasoning": 2025,
+      "cacheRead": 5170177,
+      "cacheWrite": 0,
+      "tokens": 192725,
+      "tokensInclCache": 5362902,
+      "conversations": 1,
+      "turns": 9,
+      "rows": [
+        {
+          "source": "codex",
+          "model": "gpt-6.3-astra",
+          "cost": 0,
+          "input": 127418,
+          "output": 12882,
+          "reasoning": 1956,
+          "cacheRead": 4986175,
+          "cacheWrite": 0,
+          "tokens": 142256,
+          "tokensInclCache": 5128431
+        },
+        {
+          "source": "codex",
+          "model": "gpt-6.1-sol",
+          "cost": 0,
+          "input": 46199,
+          "output": 4201,
+          "reasoning": 69,
+          "cacheRead": 184002,
+          "cacheWrite": 0,
+          "tokens": 50469,
+          "tokensInclCache": 234471
         }
       ]
     }
