@@ -1,22 +1,22 @@
 {
   "host": "chen",
   "schemaVersion": 2,
-  "updatedAt": "2026-12-21T21:00:16Z",
+  "updatedAt": "2026-12-22T21:00:11Z",
   "timezone": "UTC+8",
   "totals": {
     "cost": 21304.0188,
-    "input": 872161115,
-    "output": 76749483,
-    "reasoning": 50121316,
-    "cacheRead": 33079050065,
+    "input": 873161516,
+    "output": 76960031,
+    "reasoning": 50157818,
+    "cacheRead": 33275581733,
     "cacheWrite": 25971889,
-    "tokens": 1025003803,
-    "tokensInclCache": 34104053868,
-    "conversations": 2609,
-    "turns": 21144,
-    "days": 111,
+    "tokens": 1026251254,
+    "tokensInclCache": 34301832987,
+    "conversations": 2616,
+    "turns": 21175,
+    "days": 112,
     "firstDate": "2026-03-03",
-    "lastDate": "2026-12-21"
+    "lastDate": "2026-12-22"
   },
   "unpricedModels": [
     "GLM-5.3",
@@ -3718,6 +3718,33 @@
           "cacheWrite": 0,
           "tokens": 50469,
           "tokensInclCache": 234471
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "cost": 0,
+      "input": 1000401,
+      "output": 210548,
+      "reasoning": 36502,
+      "cacheRead": 196531668,
+      "cacheWrite": 0,
+      "tokens": 1247451,
+      "tokensInclCache": 197779119,
+      "conversations": 7,
+      "turns": 31,
+      "rows": [
+        {
+          "source": "codex",
+          "model": "gpt-6.3-astra",
+          "cost": 0,
+          "input": 1000401,
+          "output": 210548,
+          "reasoning": 36502,
+          "cacheRead": 196531668,
+          "cacheWrite": 0,
+          "tokens": 1247451,
+          "tokensInclCache": 197779119
         }
       ]
     }
