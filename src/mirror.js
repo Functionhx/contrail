@@ -13,7 +13,7 @@
 //   claude-code → extraRoots（追加）    codex → codexExtraHome（追加）
 //   opencode    → extraRoots（追加）
 //
-// 3 个受支持的 parser 都有替换语义的入口，所以不存在"无法镜像"的例外。
+// 4 个受支持的 parser 都有替换语义的入口，所以不存在"无法镜像"的例外。
 //
 // ## rsync 参数取舍
 //
@@ -42,6 +42,9 @@ export const MIRROR_SOURCES = [
 
   // opencode：SQLite 库（parser 只读 message 表）
   { id: 'opencode', remote: '.local/share/opencode', local: 'opencode', paths: [''] },
+
+  // antigravity：只要会话库（parser 只读用量与时间）
+  { id: 'antigravity', remote: '.gemini', local: 'gemini', paths: ['antigravity/conversations', 'antigravity-cli/conversations'] },
 ];
 
 export function mirrorBase(host = 'dwan') {
@@ -159,7 +162,7 @@ export function sync({ host = 'dwan', onProgress = () => {}, only } = {}) {
  *
  * 调用方必须让这一遍**串行**跑（`collect({env})` 会自动这么做）。
  *
- * 覆盖了全部 3 个受支持的parser：claude-code / codex / opencode 都有替换语义的
+ * 覆盖了全部 4 个受支持的 parser：claude-code / codex / opencode / antigravity 都有替换语义的
  * 入口。所以不存在"某个工具无法重定向"的情况。
  */
 export function mirrorRoots(host = 'dwan') {
@@ -170,6 +173,9 @@ export function mirrorRoots(host = 'dwan') {
       'claude-code': { VIBE_USAGE_CLAUDE_DIRS: join(base, 'claude') },
       codex: { CODEX_HOME: join(base, 'codex') },
       opencode: { VIBE_USAGE_OPENCODE_DIRS: join(base, 'opencode') + d },
+      antigravity: {
+        CONTRAIL_ANTIGRAVITY_DIRS: ['antigravity', 'antigravity-cli'].map((p) => join(base, 'gemini', p, 'conversations')).join(d),
+      },
     },
   };
 }

@@ -133,13 +133,15 @@ export function buildPayload(buckets, prices, { host, now = new Date(), retentio
       rows: [...e._rows.values()]
         .map((r) => ({ source: r.source, model: r.model, cost: round4(r.cost), ...r.cols, ...withTotals(r.cols) }))
         .filter((r) => r.tokensInclCache > 0 || r.cost > 0)
-        .sort((a, b) => (b.cost - a.cost) || (b.tokensInclCache - a.tokensInclCache)
-          || (a.source < b.source ? -1 : a.source > b.source ? 1 : 0)
-          || (a.model < b.model ? -1 : a.model > b.model ? 1 : 0)),
+        .sort(compareRows),
     }));
 
   return finalizePayload(days, { host, now, unpricedModels: [...unpriced] });
 }
+
+const compareRows = (a, b) => (b.cost - a.cost) || (b.tokensInclCache - a.tokensInclCache)
+  || (a.source < b.source ? -1 : a.source > b.source ? 1 : 0)
+  || (a.model < b.model ? -1 : a.model > b.model ? 1 : 0);
 
 /**
  * 由逐日数据组装完整的发布结构（顶层汇总 + 元数据）。
@@ -186,12 +188,13 @@ function finalizePayload(days, { host, now, unpricedModels }) {
  * 会话记录。不合并的话，日志一被清理，网站上那几天的数字就跟着归零——这在
  * 2026-09 实测发生过：DeepSeek 平台记账 330 亿 token，本地日志只剩一成。
  *
- * 规则（逐日）：
- *   - 新算出的这一天**不存在**，或 tokensInclCache **比上次发布的小** → 保留上次的
- *     整天记录。日志只会因清理而变少，同一天的真实用量不会减少。
- *   - 其余情况用新值（当天还在增长、新出现的日子）。
- * 整天取舍而不是逐行取 max：逐行混拼会得到一天里「一半旧一半新」的数字，
- * 各列之间对不上。
+ * 规则（逐日、逐工具）：
+ *   - 某个工具在这一天新算出的 tokensInclCache **比上次发布的小**（或已经没有）→
+ *     保留它上次的全部行。日志只会因清理而变少，同一天的真实用量不会减少。
+ *   - 其余情况用新值（当天还在增长、新出现的日子、新接入的工具）。
+ * 按工具而不是按整天取舍：各工具的日志清理时间不同，新接入一个工具时，整天取舍
+ * 要么漏掉它的历史，要么丢掉别人已被清理的历史（2026-12 接入 Antigravity 时实测）。
+ * 也不逐行取 max：同一个工具的行要么全新、要么全旧，当日各列由选中的行重新求和。
  *
  * 代价：如果某次 parser 修复让某天的数字**合理地**变小（比如修掉重复计数），
  * 合并会把旧的大数字保留下来。这时用 `publish --rebuild` 显式重建。
@@ -207,8 +210,9 @@ export function mergeWithPrevious(previous, next, { now = new Date(), retentionD
   for (const old of previous.days ?? []) {
     if (old.date < cutoff) continue;
     const fresh = byDate.get(old.date);
-    if (!fresh || fresh.tokensInclCache < old.tokensInclCache) {
-      byDate.set(old.date, old);
+    const merged = fresh ? mergeDay(old, fresh) : old;
+    if (merged !== fresh) {
+      byDate.set(old.date, merged);
       kept.push(old);
     }
   }
@@ -222,6 +226,30 @@ export function mergeWithPrevious(previous, next, { now = new Date(), retentionD
     ...(previous.unpricedModels ?? []).filter((m) => keptModels.has(m)),
   ];
   return finalizePayload(days, { host: next.host, now, unpricedModels });
+}
+
+/** 同一天的新旧两份记录按工具取较大的一份。全选新时返回 `fresh`，全选旧时返回 `old`。 */
+function mergeDay(old, fresh) {
+  const totalOf = (day, source) => day.rows.reduce((n, r) => n + (r.source === source ? r.tokensInclCache : 0), 0);
+  const sources = [...new Set([...old.rows, ...fresh.rows].map((r) => r.source))];
+  const keepOld = new Set(sources.filter((s) => totalOf(fresh, s) < totalOf(old, s)));
+  if (!keepOld.size) return fresh;
+  if (keepOld.size === sources.length) return old;
+
+  const rows = [...old.rows.filter((r) => keepOld.has(r.source)), ...fresh.rows.filter((r) => !keepOld.has(r.source))]
+    .sort(compareRows);
+  const cols = zeroColumns();
+  for (const r of rows) addColumns(cols, r);
+  return {
+    date: fresh.date,
+    cost: round4(rows.reduce((n, r) => n + r.cost, 0)),
+    ...cols,
+    ...withTotals(cols),
+    // 会话与轮数没有按工具拆开，取较大的一份（下界）。
+    conversations: Math.max(old.conversations, fresh.conversations),
+    turns: Math.max(old.turns, fresh.turns),
+    rows,
+  };
 }
 
 /** 保留窗口的左边界日键。 */

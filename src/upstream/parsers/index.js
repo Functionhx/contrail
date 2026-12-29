@@ -1,7 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // MODIFIED FROM UPSTREAM — see src/upstream/UPSTREAM.md §差异 2
 //
-// Upstream registers 34 parsers. This build keeps only the 3 tools we support.
+// Upstream registers 34 parsers. This build keeps 3 of them, plus our own
+// Antigravity parser (src/antigravity.js — not upstream code).
 //
 // Two are deliberately excluded, not merely absent:
 //   - 'cursor'     — the one upstream parser that cannot work offline (it fetches
@@ -19,11 +20,13 @@
 import { parse as parseClaudeCode } from './claude-code.js';
 import { parse as parseCodex } from './codex.js';
 import { parse as parseOpencode } from './opencode.js';
+import { parse as parseAntigravity } from '../../antigravity.js';
 
 export const parsers = {
   'claude-code': parseClaudeCode,
   'codex': parseCodex,
   'opencode': parseOpencode,
+  'antigravity': parseAntigravity,
 };
 
 export { roundToHalfHour, aggregateToBuckets, extractSessions } from './aggregate.js';

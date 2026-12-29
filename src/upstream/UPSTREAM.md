@@ -58,8 +58,8 @@ cindy-roots.js     cindy-ledger.js 依赖
 - `contract.js` 不在闭包内是**预期的**：上游由 `sync.js` 使用，本项目中由我们自己的 `src/collect.js` 使用
 
 > 注：`extra-roots.js` 里有 `.gemini/antigravity*/conversations` 的路径，那是
-> **Antigravity** 的路由，与我们移除的 Gemini CLI 无关。我们不用 Antigravity
-> 那个 parser，这段代码不会被走到。留着不动是为了少一处上游改动。
+> **Antigravity** 的路由，与我们移除的 Gemini CLI 无关。上游的 Antigravity parser
+> 没有提取；我们自己写的 `src/antigravity.js` 用到了这个函数（原因见该文件开头）。
 
 > 提取时踩过一个坑：最初按"用户用到的工具"列了 14 个文件，漏掉了 `cindy-ledger.js` 和 `cindy-roots.js`。**即使用户不用 Cindy 也必须带上**——`codex.js:15` 是静态 import，ESM 会在加载时就要求文件存在，缺了直接起不来。故保留而非删 import：让 `codex.js` 保持字节级不变，上游 merge 时零冲突。
 
@@ -84,7 +84,7 @@ cindy-roots.js     cindy-ledger.js 依赖
 
 **上游**：注册 34 个 parser。
 
-**改为**：只注册 `claude-code`、`codex`、`opencode`。
+**改为**：只注册 `claude-code`、`codex`、`opencode`，另加我们自己的 `antigravity`（`src/antigravity.js`，不是上游代码）。
 
 **原因**：本项目只支持这 3 个工具。要恢复某个工具：补回 `import` 行、加进 `parsers`、以及把它的 parser 文件与 roots 文件一并复制进来。
 
@@ -107,7 +107,7 @@ cindy-roots.js     cindy-ledger.js 依赖
 1. **实测零数据**：本机与远程服务器上 `~/.gemini/tmp` 的 `chats/` 目录都是空的（目录建出来了但从未写入过 session）。它在这个项目里不产生任何数字。
 2. **无法重定向**：路径硬编码在 `gemini-cli.js:6` 的模块级常量 `join(homedir(), '.gemini', 'tmp')`，**既无环境变量也无参数入口**。远程镜像的核心机制是把 parser 指向镜像目录，而它做不到——留着它就意味着"镜像方案里有个工具永远只能是本机的"。
 
-**影响**：`mirrorRoots()` 现在覆盖全部 3 个受支持的 parser，不存在无法镜像的例外。
+**影响**：`mirrorRoots()` 现在覆盖全部 4 个受支持的 parser，不存在无法镜像的例外。
 
 > 顺带一提：即便将来要支持 Gemini CLI，也应该先去看上游是否已给它加上路径覆盖入口，而不是在这里改源码——改了就跟上游分叉了。
 

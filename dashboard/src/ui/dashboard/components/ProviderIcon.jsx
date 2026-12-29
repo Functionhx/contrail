@@ -1,7 +1,7 @@
 import React from "react";
 
-// Contrail 只统计 Claude Code、Codex、OpenCode 三个工具。上游这里有 41 个工具的
-// 图标（56 KB），只留这三个与一个占位符。
+// 上游这里有 41 个工具的图标（56 KB），只留 Claude Code、Codex、OpenCode 三个与一个占位符
+//（Antigravity 用占位符）。
 //
 // SVG 数据取自上游（上游注明提取自 @lobehub/icons）；彩色 logo 在 public/brand-logos/。
 

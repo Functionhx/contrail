@@ -239,3 +239,16 @@ test('合并后的结构仍满足白名单与汇总恒等式', () => {
   assert.equal(m.totals.days, m.days.length);
   assert.equal(m.totals.firstDate, '2026-09-20');
 });
+
+test('合并：同一天按工具取舍，新接入的工具不挤掉别人已被清理的历史', () => {
+  const build = (buckets) => buildPayload(buckets, prices, { host: 'h', now: NOW });
+  const gemini = bucket({ source: 'antigravity', model: 'gemini-4-carbon', inputTokens: 700_000 });
+  const previous = build([bucket(), bucket({ source: 'codex', model: 'gpt-5.5', inputTokens: 500_000 })]);
+  // claude-code 的日志被清理了一大半，codex 还在增长，antigravity 是新接入的
+  const next = build([bucket({ inputTokens: 100 }), bucket({ source: 'codex', model: 'gpt-5.5', inputTokens: 600_000 }), gemini]);
+  const [day] = mergeWithPrevious(previous, next, { now: NOW }).days;
+  const bySource = Object.fromEntries(day.rows.map((r) => [r.source, r.input]));
+  assert.deepEqual(bySource, { 'claude-code': 1_000_000, codex: 600_000, antigravity: 700_000 });
+  assert.equal(day.input, 2_300_000);
+  assert.equal(day.tokensInclCache, day.rows.reduce((n, r) => n + r.tokensInclCache, 0));
+});

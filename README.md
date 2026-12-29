@@ -1,6 +1,6 @@
 # Contrail · 航迹云
 
-Claude Code、Codex、OpenCode 的每日 token 用量与估算花费，定时发布到个人网站。
+Claude Code、Codex、OpenCode、Antigravity（Gemini）的每日 token 用量与估算花费，定时发布到个人网站。
 
 **站点**：https://functionhx.github.io/contrail/
 
@@ -16,7 +16,7 @@ Linux ─ contrail publish ──▶ data/chen.json ─────┼─▶ Git
 （每台机器定时解析本机日志，只写自己那一个文件） ─┘                        全部机器）
 ```
 
-- **采集**（`bin/`、`src/`）：纯本地、零依赖。只读 Claude Code / Codex / OpenCode 的本地日志，不联网、不读任何凭证、不装常驻服务。parser 层提取自 [`@vibe-cafe/vibe-usage`](https://github.com/vibe-cafe/vibe-usage)，来源与每一处改动见 [`src/upstream/UPSTREAM.md`](src/upstream/UPSTREAM.md)。
+- **采集**（`bin/`、`src/`）：纯本地、零依赖。只读 Claude Code / Codex / OpenCode / Antigravity（Gemini）的本地日志，不联网、不读任何凭证、不装常驻服务。parser 层提取自 [`@vibe-cafe/vibe-usage`](https://github.com/vibe-cafe/vibe-usage)，来源与每一处改动见 [`src/upstream/UPSTREAM.md`](src/upstream/UPSTREAM.md)。
 - **发布**（`deploy/`）：每台机器每天一次，产出 `data/<机器名>.json` → 校验 → 推送。各写各的文件，多台机器同时推送也不冲突。
 - **页面**（`dashboard/`）：[TokenTracker](https://github.com/xiufengsun/TokenTracker) 的 dashboard，裁剪到只剩用量视图，数据层换成读同源的静态 JSON。
 

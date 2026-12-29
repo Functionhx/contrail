@@ -27,7 +27,7 @@ test('镜像覆盖注册表里的每一个 parser，没有例外', () => {
   const registered = Object.keys(parsers);
   const uncovered = registered.filter((s) => !covered.has(s));
   assert.deepEqual(uncovered, [], `这些 parser 无法被镜像：${uncovered.join(', ')}`);
-  assert.equal(registered.length, 3);
+  assert.equal(registered.length, 4);
 });
 
 test('镜像路径按 host 隔离', () => {
