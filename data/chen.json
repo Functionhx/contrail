@@ -1,22 +1,22 @@
 {
   "host": "chen",
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T08:03:41Z",
+  "updatedAt": "2026-12-29T21:00:20Z",
   "timezone": "UTC+8",
   "totals": {
     "cost": 21304.0188,
-    "input": 873404146,
-    "output": 77448166,
-    "reasoning": 50160817,
-    "cacheRead": 33313796921,
-    "cacheWrite": 27410796,
-    "tokens": 1028423925,
-    "tokensInclCache": 34342220846,
-    "conversations": 2623,
-    "turns": 21540,
-    "days": 114,
+    "input": 878944779,
+    "output": 79670655,
+    "reasoning": 50539620,
+    "cacheRead": 34300900713,
+    "cacheWrite": 32098677,
+    "tokens": 1041253731,
+    "tokensInclCache": 35342154444,
+    "conversations": 2642,
+    "turns": 22375,
+    "days": 115,
     "firstDate": "2026-03-03",
-    "lastDate": "2026-12-29"
+    "lastDate": "2026-12-30"
   },
   "unpricedModels": [
     "GLM-5.3",
@@ -29,7 +29,8 @@
     "gpt-5.6-luna",
     "gpt-6.1-sol",
     "gpt-6.1-sol-priority",
-    "gpt-6.3-astra"
+    "gpt-6.3-astra",
+    "gpt-6.3-astra-priority"
   ],
   "days": [
     {
@@ -3791,39 +3792,78 @@
     {
       "date": "2026-12-29",
       "cost": 0,
-      "input": 190884,
-      "output": 478860,
-      "reasoning": 1680,
-      "cacheRead": 36652834,
-      "cacheWrite": 1424419,
-      "tokens": 2095843,
-      "tokensInclCache": 38748677,
-      "conversations": 4,
-      "turns": 356,
+      "input": 4486586,
+      "output": 2484012,
+      "reasoning": 238338,
+      "cacheRead": 734966031,
+      "cacheWrite": 6112300,
+      "tokens": 13321236,
+      "tokensInclCache": 748287267,
+      "conversations": 22,
+      "turns": 1189,
       "rows": [
         {
-          "source": "claude-code",
-          "model": "claude-opus-5-6",
+          "source": "codex",
+          "model": "gpt-6.3-astra-priority",
           "cost": 0,
-          "input": 280,
-          "output": 435894,
-          "reasoning": 0,
-          "cacheRead": 25361378,
-          "cacheWrite": 1424419,
-          "tokens": 1860593,
-          "tokensInclCache": 27221971
+          "input": 3254360,
+          "output": 384708,
+          "reasoning": 111143,
+          "cacheRead": 424142392,
+          "cacheWrite": 0,
+          "tokens": 3750211,
+          "tokensInclCache": 427892603
         },
         {
           "source": "codex",
           "model": "gpt-6.3-astra",
           "cost": 0,
-          "input": 190604,
-          "output": 42966,
-          "reasoning": 1680,
-          "cacheRead": 11291456,
+          "input": 1231092,
+          "output": 326000,
+          "reasoning": 127195,
+          "cacheRead": 199911729,
           "cacheWrite": 0,
-          "tokens": 235250,
-          "tokensInclCache": 11526706
+          "tokens": 1684287,
+          "tokensInclCache": 201596016
+        },
+        {
+          "source": "claude-code",
+          "model": "claude-opus-5-6",
+          "cost": 0,
+          "input": 1134,
+          "output": 1773304,
+          "reasoning": 0,
+          "cacheRead": 110911910,
+          "cacheWrite": 6112300,
+          "tokens": 7886738,
+          "tokensInclCache": 118798648
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "cost": 0,
+      "input": 1244931,
+      "output": 217337,
+      "reasoning": 142145,
+      "cacheRead": 288790595,
+      "cacheWrite": 0,
+      "tokens": 1604413,
+      "tokensInclCache": 290395008,
+      "conversations": 1,
+      "turns": 2,
+      "rows": [
+        {
+          "source": "codex",
+          "model": "gpt-6.3-astra",
+          "cost": 0,
+          "input": 1244931,
+          "output": 217337,
+          "reasoning": 142145,
+          "cacheRead": 288790595,
+          "cacheWrite": 0,
+          "tokens": 1604413,
+          "tokensInclCache": 290395008
         }
       ]
     }
